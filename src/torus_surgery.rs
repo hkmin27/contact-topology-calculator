@@ -447,7 +447,7 @@ pub fn tight_torus_surgery(p: i64, q: i64, a: i64, b: i64) -> i64 {
     //        println!("normalized Seifert fibration = ...  zero-twisting: {}. negative-twisting: {}.", tuples.0 + tuples.1, tuples.2);
   //      } else {
    //         println!("normalized Seifert fibration = ...  zero-twisting: {}. negative-twisting: {}.", tuples.0, tuples.1 + tuples.2);
-        }
+//        }
 
         surgery
     }
