@@ -1,0 +1,67 @@
+#+TITLE: contact-topology-calculator
+#+AUTHOR: Hyunki Min
+#+OPTIONS: toc:nil num:nil
+
+* Introduction
+=contact-topology-calculator= is a Rust library providing a collection of functions to compute the number of tight contact structures on various 3-manifolds.
+
+For a quick, interactive demonstration, you can try the web version of the calculator:
+[[https://https://hkmin27.github.io/contact-topology-calculators/lens-spaces][Lens spaces]]
+[[https://hkmin27.github.io/contact-topology-calculators/tight-torus-surgery][Torus knot surgery]]
+
+* Installation
+Add the following to your =Cargo.toml= file:
+#+BEGIN_SRC toml
+  [dependencies]
+  contact-topology-calculator = { git = "https://github.com/hkmin27/contact-topology-calculator" }
+#+END_SRC
+
+
+* Quick Start
+Here is an example how to use the library.
+
+#+BEGIN_SRC rust
+  use contact_topology_calculator::tight_lens_spaces;
+  use contact_topology_calculator::tight_torus_surgery;
+
+  fn main() {
+      let p = 5, q = 2;
+      let a = 371, b = 83;
+
+      tight_lens_spaces(p, q);
+      tight_torus_surgery(p,q,a,b);
+  }
+#+END_SRC
+
+* API Reference
+
+** ~tight_lens_spaces(p: i64, q: i64) -> i64~
+Calculates and returns the number of tight contact structures on the lens space L(p,q).
+
+- *Inputs* ::
+  - =p= (~i64~): The meridian parameter of the lens space.
+  - =q= (~i64~): The longitude parameter of the lens space.
+- *Outputs* ::
+  - *Returns* (~i64~): the number of tight contact structures on L(p,q) up to isotopy.
+  - *Prints*: ~The number of tight contact structures on L(p, q) is <count>.~
+
+** ~tight_torus_surgery(p: i64, q: i64, a: i64, b: i64) -> i64~
+Calculates and returns the number of tight contact structures on S^{3}_{r}(T_{p,q})
+
+- *Inputs* ::
+  - =p= (~i64~): p for T_{p,q}
+  - =q= (~i64~): q for T_{p,q}
+  - =a= (~i64~): The numerator of the surgery coefficient r = a/b
+  - =b= (~i64~): The denominator of the surgery coefficient r = a/b
+- *Outputs* ::
+  - *Returns* (~i64~): the number of tight contact structures on S^{3}_{r}(T_{p,q}) up to isotopy.
+  - *Prints*: ~(p,q)-torus knot, surgery coefficient = a/b, tight contact structures: <count>~
+
+* References
+This library is based on the following papers.
+- [[https://arxiv.org/abs/math/9910127]]
+
+* TODO  Tasks
+- [ ] The number of symplectic fillings of lens spaces
+- [ ] The number of tight contact structures on the figure eight knot surgery
+- [ ] The number of tight contact structures on general small Seifert fibrations
